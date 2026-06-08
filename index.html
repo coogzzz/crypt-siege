@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>CRYPT SIEGE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; background: #0a0810; overflow: hidden; }
+    canvas#game { display: block; cursor: none; }
+  </style>
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <script>
+    window.addEventListener('error', e => {
+      const d = document.createElement('div');
+      d.style.cssText = 'position:fixed;top:0;left:0;right:0;background:#c00;color:#fff;font:13px monospace;padding:10px;z-index:9999;white-space:pre-wrap;';
+      d.textContent = 'JS ERROR:\n' + (e.message || e) + '\n' + (e.filename ? e.filename + ':' + e.lineno : '');
+      document.body.appendChild(d);
+    });
+    window.addEventListener('unhandledrejection', e => {
+      const d = document.createElement('div');
+      d.style.cssText = 'position:fixed;top:40px;left:0;right:0;background:#900;color:#fff;font:13px monospace;padding:10px;z-index:9999;white-space:pre-wrap;';
+      d.textContent = 'PROMISE ERROR:\n' + (e.reason?.message || e.reason || e);
+      document.body.appendChild(d);
+    });
+  </script>
+  <script>
+    if (!CanvasRenderingContext2D.prototype.roundRect) {
+      CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
+        if (Array.isArray(r)) r = r[0] || 0;
+        r = Math.min(r, w / 2, h / 2);
+        this.moveTo(x + r, y);
+        this.arcTo(x + w, y,     x + w, y + h, r);
+        this.arcTo(x + w, y + h, x,     y + h, r);
+        this.arcTo(x,     y + h, x,     y,     r);
+        this.arcTo(x,     y,     x + w, y,     r);
+        this.closePath();
+        return this;
+      };
+    }
+  </script>
+  <script type="module" src="src/main.js?v=7"></script>
+</body>
+</html>
